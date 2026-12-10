@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111231-C086-hanna-a274479-coefficients-mod-three",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be a rational formal power series normalized by $A(0)=0$ and $[x]A(x)=1$. Consider the generating equation\n$$\nA(x)^2=A\\!\\left(\\frac{x^2}{1-2x-4x^2}\\right).\n$$\nProve that a normalized solution exists and that for every normalized solution and every integer $n\\ge 1$, the coefficient $a(n)=[x^n]A(x)$ is an integer congruent to $1$ modulo $3$.",
+          "title": "Hanna’s coefficient congruence modulo 3 for OEIS A274479",
+          "value": "The congruence identifies the entire reduction of $A(x)$ modulo $3$ as the geometric series $x/(1-x)$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 为有理系数形式幂级数，满足归一化条件 $A(0)=0$ 与 $[x]A(x)=1$。考虑生成方程\n$$\nA(x)^2=A\\!\\left(\\frac{x^2}{1-2x-4x^2}\\right).\n$$\n证明归一化解存在，且对每个归一化解及每个正整数 $n$，系数 $a(n)=[x^n]A(x)$ 都是整数，并且模 $3$ 同余于 $1$。",
+          "title": "OEIS A274479 中 Hanna 的系数模 3 同余猜想",
+          "value": "该同余刻画了 $A(x)$ 模 $3$ 后的整个幂级数，即几何级数 $x/(1-x)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A274479, COMMENTS, the line “a(n) = 1 (mod 3) for n>=1 (conjecture).” The NAME gives the generating equation, and OFFSET and the opening EXAMPLE give the normalization.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the coefficient congruence in OEIS A274479. The cited TrureTuring theorem proves existence of a normalized rational solution and the integral residue-one conclusion at every positive index for every normalized solution.",
+        "revision": "a6497798a2208038f4c4b1be5a9f6dd3191e6fc4",
+        "sha256": "cb7fd93ed349c7b340f12089f2efc4bac5fe92691933cdf4c4ececd369afb873"
+      },
+      "state": "preparing",
+      "target_digest": "1fed6a760c14f75a201c13aafaa342b49f2bc428098eca8c074249a7204575f3"
+    }
+  }
 }
