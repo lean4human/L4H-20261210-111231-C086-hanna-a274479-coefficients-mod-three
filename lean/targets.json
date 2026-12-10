@@ -24,6 +24,30 @@
           "value": "该同余刻画了 $A(x)$ 模 $3$ 后的整个幂级数，即几何级数 $x/(1-x)$。"
         }
       },
+      "review": {
+        "boundary_cases": "The denominator has constant coefficient one and its inverse is formal. The substituted series has constant coefficient zero. The congruence includes degree one and excludes degree zero.",
+        "correspondence": {
+          "conclusion": "A normalized solution exists. Each positive coefficient of every normalized solution equals an integer cast to the rationals, and that integer is congruent to one modulo three.",
+          "correspondence": "The frozen equation uses substitution into A of the fraction shown in the source, while the conclusion uses Int.ModEq on the same integer that equals the selected coefficient after casting.",
+          "definitions": "PowerSeries ℚ realizes the rational formal power-series ring, with constantCoeff and coeff 1 for normalization and coeff n for the published coefficient a(n). The composition argument is X squared times the inverse of 1 minus 2 X minus 4 X squared.",
+          "hypotheses": "The series has constant coefficient zero, coefficient one at degree one, and satisfies the generating equation. For the coefficient claim the only index premise is 1 ≤ n.",
+          "reviewer": "site-review-dRmVCseoQ0I-KBgUNidhC9KiODUfYQl1wzHUL5XDm74",
+          "scope": "This target is the A274479 coefficient congruence. It explicitly includes existence and universal coverage of the normalized solutions. The Catalan-ratio limit in COMMENTS is a separate question, and A377100 uses a different equation.",
+          "source_statement": "OEIS A274479 COMMENTS states “a(n) = 1 (mod 3) for n>=1 (conjecture).” The NAME gives the square-substitution equation, and OFFSET and EXAMPLE specify the indexed normalized series."
+        },
+        "dependencies": "The frozen Lean target uses Mathlib power-series coefficients, inversion, substitution and integer modular equivalence. The cited TrureTuring theorem enters the separate solution file.",
+        "domains": "Series lie in the rational formal power-series ring. Natural degrees with the lower bound one correspond to the positive integer indices in the text, and congruence is applied in the integers.",
+        "evidence": {
+          "audit_sha256": "54efad217f9380e74e45c3c128227cc62d56f25668ca7b0e83625ee17ce513e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2963ea60fc980e28993c797dde01c2f6c5f8ba5dc1eacb099dfa270a0fb27e6"
+        },
+        "nonvacuity": "An explicit existential conjunct requires a normalized solution and shares its normalization predicate with the universal branch. Positive degrees contain one and all larger integers.",
+        "preparer": "site-publication-a6497798a2208038f4c4b1be5a9f6dd3191e6fc4",
+        "reviewer": "site-review-dRmVCseoQ0I-KBgUNidhC9KiODUfYQl1wzHUL5XDm74",
+        "source_sha256": "cb7fd93ed349c7b340f12089f2efc4bac5fe92691933cdf4c4ececd369afb873",
+        "target_digest": "1fed6a760c14f75a201c13aafaa342b49f2bc428098eca8c074249a7204575f3"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "a6497798a2208038f4c4b1be5a9f6dd3191e6fc4",
         "sha256": "cb7fd93ed349c7b340f12089f2efc4bac5fe92691933cdf4c4ececd369afb873"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1fed6a760c14f75a201c13aafaa342b49f2bc428098eca8c074249a7204575f3"
     }
   }
