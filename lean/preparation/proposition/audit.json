@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is fixed to zero and degree one is fixed to one, matching the opening term and the offset.",
+      "clause": "normalized-rational-series",
+      "conclusion": "Both normalization equalities are included in the predicate that defines a solution of the generating equation.",
+      "definitions": "PowerSeries ℚ means rational coefficients in formal degree. constantCoeff and coeff 1 read degrees zero and one.",
+      "dependencies": "Normalization uses the Mathlib coefficient operations in the frozen file, with the same series used in the equation and coefficient claim.",
+      "hypotheses": "The expansion starts in degree one and its coefficient at degree one is fixed to one, as in the OEIS example.",
+      "nonvacuity": "The zero series fails the linear coefficient condition. The separate existence conjunct requires a genuine normalized solution.",
+      "quantifiers": "The same normalized-series predicate is used for the existential witness and every universally quantified series.",
+      "scope_and_credit": "The normalization is read from the A274479 OFFSET and EXAMPLE. Hanna supplies the sequence, and the portal makes its normalization explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner series starts in degree two because its denominator has constant coefficient one, so the sides are consistent in degrees zero and one.",
+      "clause": "generating-equation",
+      "conclusion": "Lean expresses equality of formal series with the same exponents, signs, and order of composition as the NAME field.",
+      "definitions": "The right side substitutes X squared times the inverse of the exact denominator into A, while the left side squares the entire series A.",
+      "dependencies": "The equation uses Mathlib formal-series multiplication, inversion and substitution, including the zero constant term of the argument.",
+      "hypotheses": "The equation is imposed together with constant coefficient zero and coefficient one in degree one over the rationals.",
+      "nonvacuity": "The equation must hold for the witness in the existence conjunct and therefore cannot be discharged solely by an empty class of solutions.",
+      "quantifiers": "Every candidate series in either conjunct must satisfy this same equation through hannaA274479IsGF.",
+      "scope_and_credit": "The exact denominator is the one in Hanna’s A274479 NAME and EXAMPLE. Neighboring entries use different denominators or compositions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the denominator coefficient is one and the coefficient of the argument is zero. Positive-degree terms impose no domain restriction.",
+      "clause": "formal-inverse-and-substitution",
+      "conclusion": "The frozen Lean expression realizes the inverse and substitution that the manuscript describes in its definitions and assumptions.",
+      "definitions": "The rational formal-series ring uses the inverse of a unit. The product with X squared is the argument of the outer series A.",
+      "dependencies": "The coefficient of a product in degree zero is the product of its constant coefficients, so multiplication by X squared yields zero there.",
+      "hypotheses": "The two degree-zero facts follow from the displayed denominator and numerator, so they introduce no additional assumption on A.",
+      "nonvacuity": "Inversion is at a unit and the substitution has a zero constant term, giving the intended formal operations for the required witness.",
+      "quantifiers": "For every A appearing in either part of the target, the substituted argument is the same fixed series, independent of A.",
+      "scope_and_credit": "This clause explains the formal meaning of the OEIS NAME equation. The analytic radius and value in COMMENTS concern a separate topic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either a zero series or a series with a nonzero constant term fails the stated normalization for the existence witness.",
+      "clause": "existence",
+      "conclusion": "The target requires an actual normalized rational formal power series solving the equation, separately from the congruence claim.",
+      "definitions": "The existential witness must satisfy hannaA274479IsGF, which combines both normalization coefficients and the full composition equation.",
+      "dependencies": "The same hannaA274479IsGF predicate governs the witness and the universal implication, so the latter applies to the witness.",
+      "hypotheses": "The existential statement is unconditional and contains no premise that already supposes a solution or integral coefficients.",
+      "nonvacuity": "Existence is explicit and prevents the congruence clause from holding merely because the generating equation has no normalized solution.",
+      "quantifiers": "The outer conjunction begins with an existential quantifier over PowerSeries ℚ before the assertion about all normalized solutions.",
+      "scope_and_credit": "The OEIS problem presupposes its generating series. The frozen target makes this presupposition an explicit proof obligation, and the pinned TrureTuring result includes it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified class respects the two initial coefficients and requires the equation at all degrees.",
+      "clause": "every-normalized-solution",
+      "conclusion": "The subsequent coefficient assertion applies to every normalized solution, including any witness of the existence conjunct.",
+      "definitions": "hannaA274479IsGF combines the two normalization coefficients with the exact equation, fixing the class of series to which the conclusion applies.",
+      "dependencies": "The predicate is shared across the existential and universal branches. Application of this target requires no uniqueness theorem.",
+      "hypotheses": "The universal branch assumes only this predicate about A. Integrality and residue one are obligations within its conclusion.",
+      "nonvacuity": "The separate existence conjunct supplies an A in the quantified class. The universal branch still applies to every member of that class.",
+      "quantifiers": "Lean universally quantifies A of type PowerSeries ℚ, then assumes the normalized generating equation for that A.",
+      "scope_and_credit": "The OEIS names its generating series. The frozen formulation states the result uniformly for the normalized solutions, as does the pinned proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is fixed by normalization and excluded from the claim. Index one belongs to the quantified range.",
+      "clause": "positive-index-and-coefficient",
+      "conclusion": "The target picks the coefficient of degree n itself and assigns a congruence obligation at each positive index.",
+      "definitions": "coeff n A denotes the coefficient multiplying x to the n in the rational formal power series A.",
+      "dependencies": "The lower bound agrees with OFFSET 1,3 and the n>=1 qualifier in COMMENTS. The coefficient index is counted in formal degree.",
+      "hypotheses": "The premises are the normalized equation for A and the lower bound 1 ≤ n on the selected natural index.",
+      "nonvacuity": "The range contains index one and all larger naturals, and the outer existential branch supplies a series to which it applies.",
+      "quantifiers": "Quantifying natural n with 1 ≤ n enumerates exactly the integer indices n at least one in the English and Chinese statements.",
+      "scope_and_credit": "The A274479 COMMENTS claim is for every positive index. Finite example or table entries do not bound the quantifier in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the normalization fixes the coefficient at one, which is an integer. No integrality restriction on input A is imposed.",
+      "clause": "integral-coefficient",
+      "conclusion": "Equality to the cast of an integer certifies that the rational power-series coefficient is an integer.",
+      "definitions": "The rational value coeff n A is equated to the image of m under the integer-to-rational coercion.",
+      "dependencies": "The coefficient has rational type and the equality casts the integer to that same type. The residue condition is on that very integer.",
+      "hypotheses": "The proof must supply the witness from the normalized generating equation and positive index assumptions, with no integrality hypothesis.",
+      "nonvacuity": "The witness is tied to the coefficient by an equality in the rationals, which requires actual integrality.",
+      "quantifiers": "Inside the universal quantifiers over A and n, Lean chooses an integer witness m for that particular coefficient.",
+      "scope_and_credit": "The OEIS conjecture concerns integers. The frozen target makes their integrality explicit when beginning in the rational formal-series ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible coefficient is one by normalization, giving residue one at n equal to one. The n equal to zero coefficient is excluded.",
+      "clause": "residue-one",
+      "conclusion": "The obligation is residue one modulo three, in the positive proof direction stated by the conjecture.",
+      "definitions": "Int.ModEq 3 m 1 is integer congruence of m to one modulo three, with m identified as the rational coefficient via the first conjunct.",
+      "dependencies": "The modulus and residue are the integer literals three and one. This avoids asking for modular reduction of arbitrary rational coefficients.",
+      "hypotheses": "The only premises are that A solves the normalized equation and that n is at least one. Congruence is required of the conclusion.",
+      "nonvacuity": "Existence gives a normalized series and the coefficient equality fixes the residue test to its actual integral coefficient.",
+      "quantifiers": "For each solution and positive index, the same existential integer m appears in the coefficient equality and in the modulus-three condition.",
+      "scope_and_credit": "The exact congruence comes from Hanna’s A274479 COMMENTS. TrureTuring provides the fixed formal proof of the complete frozen claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2963ea60fc980e28993c797dde01c2f6c5f8ba5dc1eacb099dfa270a0fb27e6",
+  "repository": "lean4human/L4H-20261210-111231-C086-hanna-a274479-coefficients-mod-three",
+  "reviewer_operation": "site-review-dRmVCseoQ0I-KBgUNidhC9KiODUfYQl1wzHUL5XDm74",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A274479 source NAME, OFFSET, opening EXAMPLE and COMMENTS fix the generating equation, initial normalization, positive indices and residue-one conjecture. The frozen README and target cover all of those clauses and require existence explicitly. The independently stated Catalan-ratio limit at COMMENTS line 210 is recorded under its own locator.",
+  "source_digest": "cb7fd93ed349c7b340f12089f2efc4bac5fe92691933cdf4c4ececd369afb873",
+  "target_id": "proposition"
+}
